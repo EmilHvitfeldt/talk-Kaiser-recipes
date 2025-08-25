@@ -1,0 +1,589 @@
+---
+format:
+  revealjs:
+    theme: [default, styles.scss]
+    width: 1280
+    height: 720
+    code-line-numbers: false
+echo: true
+pagetitle: Flexible feature engineering using {recipes}
+---
+
+## {} 
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 100px; text-align: center; top: 125px;"}
+[</]{.yellow} Flexible  
+feature engineering  
+using {recipes} [/>]{.purple}
+:::
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 50px; text-align: right; top: 600px;"}
+Emil Hvitfeldt
+:::
+
+## {} 
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 100px; text-align: center; top: 125px;"}
+What is   
+feature engineering?
+:::
+
+## {} 
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 100px; text-align: center; top: 125px;"}
+What are features?
+:::
+
+## {}
+
+![](images/tidydata_1.webp){fig-alt="Stylized text providing an overview of Tidy Data. The top reads “Tidy data is a standard way of mapping the meaning of a dataset to its structure. - Hadley Wickham.” On the left reads “In tidy data: each variable forms a column; each observation forms a row; each cell is a single measurement.” There is an example table on the lower right with columns ‘id’, ‘name’ and ‘color’ with observations for different cats, illustrating tidy data structure."}
+
+::: {.footer .image-author}
+Illustrations from the [Openscapes](https://www.openscapes.org/) blog [Tidy Data for reproducibility, efficiency, and collaboration](https://www.openscapes.org/blog/2020/10/12/tidy-data/) by Julia Lowndes and Allison Horst
+:::
+
+## {.center}
+
+I tend to think of a feature as some representation of a predictor that will be used in a model.
+
+Old-school features:
+
+- Interactions
+- Polynomial expansions/splines
+- PCA feature extraction
+
+“Feature engineering” sounds pretty cool, but let’s take a minute to talk about preprocessing data.
+
+## [</]{.orange} Two types of preprocessing
+
+![](images/fe_venn.svg){fig-align="center"}
+
+## [</]{.orange} Two types of preprocessing
+
+![](images/fe_venn_info.svg){fig-align="center"}
+
+## [</]{.green} General definitions {.center}
+
+* _Data preprocessing_ are the steps that you take to make your model [successful]{.green} 
+* _Feature engineering_ are what you do to the original predictors to make the model do the [least work]{.green} to perform great 
+
+## {.center}
+
+Some models can't handle non-numeric data (missing data)
+
+- Linear Regression
+- K Nearest Neighbors
+
+## {.center}
+
+Some models are fine with categorical variables
+
+- most tree based models
+
+## {.center}
+
+Some models struggle if numeric variables aren't scaled
+
+- K Nearest Neighbors
+- Anything using gradient descent
+
+## [</]{.red} Working with dates
+
+Consider a datetime field. If given as a raw predictor, it is converted to an integer. 
+
+::: fragment
+
+It can be re-encoded as:
+
+* Days since a reference date
+* Day of the week
+* Month
+* Year
+* Indicators for holidays
+:::
+
+## {}
+
+::: columns
+::: {.column width="50%"}
+
+::: {.fragment fragment-index=1 style="text-align:center;"}
+### static
+:::
+
+::: {.fragment fragment-index=2}
+- sqrt, log, inverse
+- dummies with known levels
+- date time extractions
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: {.fragment fragment-index=1 style="text-align:center;"}
+### trained
+:::
+
+::: {.fragment fragment-index=3}
+- centering & scaling
+- Imputation
+- PCA
+- anything for unknown levels
+:::
+
+:::
+:::
+
+## {}
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 92px; text-align: center; top: 125px;"}
+Trained methods needs to calculate [sufficient information]{.green} to be applied again
+:::
+
+## [</]{.blue} Considerations
+
+if all methods are static, they can be done ahead of time
+
+- good for computational methods
+    - BERT
+- bad for fast and expanding methods
+    - feature hashing
+
+anything after a trained transformation needs to be done within the modeling process
+
+## {}
+
+![](images/tidymodels.svg){fig-align="center"}
+
+## [%>%]{.yellow} {recipes} package
+
+extensible framework for pipeable sequences of feature engineering steps provides preprocessing tools to be applied to data
+
+::: {.incremental .highlight-last}
+- Modular + extensible
+- pipeable
+- Deferred evaluation
+- Isolates test data from training data
+- Can do things formulas can't
+:::
+
+## [</]{.lemon} What is a recipe?
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ step_date(date_sold, features = c("month", "dow", "week")) |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+## [</]{.lemon} What is a recipe?
+
+:::{.mono}
+[recipe(sale_price ~ ., data = ames_training)]{.yellow} |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ step_date(date_sold, features = c("month", "dow", "week")) |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+[Start by calling `recipe()` to denote the data source and variables used]{.yellow}
+
+## [</]{.lemon} What is a recipe?
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ [step_unknown]{.orange}(all_nominal_predictors()) |>  
+\ \ [step_other]{.orange}(all_nominal_predictors()) |>  
+\ \ [step_dummy]{.orange}(all_nominal_predictors()) |>  
+\ \ [step_date]{.orange}(date_sold, features = c("month", "dow", "week")) |>  
+\ \ [step_zv]{.orange}(all_predictors()) |>  
+\ \ [step_normalize]{.orange}(all_numeric_predictors())
+:::
+
+[specifying what actions to take by adding `step_*()`s]{.orange}
+
+## [</]{.lemon} What is a recipe?
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown([all_nominal_predictors()]{.red}) |>  
+\ \ step_other([all_nominal_predictors()]{.red}) |>  
+\ \ step_dummy([all_nominal_predictors()]{.red}) |>  
+\ \ step_date([date_sold]{.red}, features = c("month", "dow", "week")) |>  
+\ \ step_zv([all_predictors()]{.red}) |>  
+\ \ step_normalize([all_numeric_predictors()]{.red})
+:::
+
+[using {tidyselect} and recipes specific selectors to denote affected variables]{.red}
+
+## [</]{.lemon} What is a recipe?
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ step_date(date_sold, [features = c("month", "dow", "week")]{.green}) |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+[many steps have options to modify behavior]{.green}
+
+## [</]{.citron} Using a recipe
+
+[recipes are can be used with {workflows} to "combine" it with a model]{.citron}
+
+::: {style="height: 115px;"}
+:::
+
+:::{.mono}
+wf_spec <- workflow() |>  
+\ \ [add_recipe(rec_spec)]{.citron} |>  
+\ \ add_model(linear_reg())
+:::
+
+## [</]{.purple} recipes are estimated
+
+Every preprocessing step in a recipe that involved  
+calculations uses the *training* set. For example:
+
+- Levels of a factor
+- Determination of zero-variance
+- Normalization
+- Feature extraction
+
+Once a a recipe is added to a workflow,  
+this occurs when `fit()` is called.
+
+## [</]{.blue} types of steps - trained
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ [step_other(all_nominal_predictors())]{.blue} |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ step_date(date_sold, features = c("month", "dow", "week")) |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+[Levels not found in tranining data set are set to "unseen"]{.blue}
+
+## [</]{.blue} types of steps - trained
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ [step_dummy(all_nominal_predictors())]{.blue} |>  
+\ \ step_date(date_sold, features = c("month", "dow", "week")) |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+[records which levels are seen in training data set]{.blue}
+
+## [</]{.blue} types of steps - trained
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ step_date(date_sold, features = c("month", "dow", "week")) |>  
+\ \ [step_zv(all_predictors())]{.blue} |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+[records which variables had zero variance]{.blue}
+
+## [</]{.blue} types of steps - trained
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ step_unknown(all_nominal_predictors()) |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ step_date(date_sold, features = c("month", "dow", "week")) |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ [step_normalize(all_numeric_predictors())]{.blue}
+:::
+
+[records mean and sd of variables]{.blue}
+
+## [</]{.pink} types of steps - static
+
+:::{.mono}
+recipe(sale_price ~ ., data = ames_training) |>  
+\ \ [step_unknown(all_nominal_predictors())]{.pink} |>  
+\ \ step_other(all_nominal_predictors()) |>  
+\ \ step_dummy(all_nominal_predictors()) |>  
+\ \ [step_date(date_sold, features = c("month", "dow", "week"))]{.pink} |>  
+\ \ step_zv(all_predictors()) |>  
+\ \ step_normalize(all_numeric_predictors())
+:::
+
+[these steps provide static transformations, and could thus be done outside before the recipe]{.pink}
+
+## [</]{.yellow} Extensive role selection
+
+All steps use {tidyselect} to select variables
+
+:::{.mono}
+... |>  
+step_pca([BsmtFin_SF_1]{.orange}, [BsmtFin_SF_2]{.orange}, [Bsmt_Unf_SF]{.orange},  
+\ \ \ \ \ \ \ \ \ [Total_Bsmt_SF]{.orange}, [First_Flr_SF]{.orange}, [Second_Flr_SF]{.orange},  
+\ \ \ \ \ \ \ \ \ [Wood_Deck_SF]{.orange}, [Open_Porch_SF]{.orange},  
+\ \ \ \ \ \ \ \ \ threshold = 0.8) |>  
+...
+:::
+
+variables can be written out one by one
+
+## [</]{.yellow} Extensive role selection
+
+All steps use {tidyselect} to select variables
+
+:::{.mono}
+... |>  
+step_pca([contains("SF")]{.orange}, threshold = 0.8) |>  
+...
+:::
+
+using `tidyselect::contains()`
+
+## [</]{.yellow} Extensive role selection
+
+All steps use {tidyselect} to select variables
+
+:::{.mono}
+... |>  
+step_pca([contains("SF")]{.orange}, -[starts_with("Bsmt")]{.orange},  
+\ \ \ \ \ \ \ \ \ threshold = 0.8) |>  
+...
+:::
+
+or combine multiple {tidyselect} selectors
+
+## [</]{.purple} Useful selectors - tidyselect
+
+- `starts_with()`
+- `ends_with()`
+- `contains()`
+- `matches()`
+- `num_range()`
+- `one_of()`
+- `any_of()`
+
+## [</]{.blue} Useful selectors - recipes
+
+In addition to `all_predictors()` and `all_outcomes()`
+
+::: columns
+::: {.column width="50%"}
+- [all_numeric()]{.green .code}
+    - [all_double()]{.green .code}
+    - [all_integer()]{.green .code}
+- [all_logical()]{.pink .code}
+- [all_date()]{.blue}
+- [all_datetime()]{.red}
+:::
+
+::: {.column width="50%"}
+- [all_nominal()]{.purple .code}
+    - [all_string()]{.purple .code}
+    - [all_factor()]{.purple .code}
+    - [all_unordered()]{.purple .code}
+    - [all_ordered()]{.purple .code}
+    
+all have `*_predictors()` variants
+:::
+:::
+
+## [</]{.green} Tidying a recipe
+
+We can use `prep()` to "train" a recipe
+
+```{r}
+#| echo: false
+set.seed(1234)
+library(tidymodels)
+ames_training <- ames |>
+  rename(sale_price = Sale_Price)
+```
+
+```{r}
+rec <- recipe(sale_price ~ ., data = ames_training) |>
+  step_unknown(all_nominal_predictors()) |>
+  step_other(all_nominal_predictors()) |>
+  step_dummy(all_nominal_predictors()) |>
+  step_nzv(all_predictors()) |>
+  step_normalize(all_numeric_predictors())
+
+rec_prepped <- prep(rec)
+```
+
+## [</]{.green} Tidying a recipe
+
+running `tidy()` reveals the steps and basic information
+
+```{r}
+rec_prepped |>
+  tidy()
+```
+
+## [</]{.green} Tidying a recipe
+
+you can use `number` or `id` to select a step
+
+```{r}
+rec_prepped |>
+  tidy(number = 4) # id = "nzv_RUieL"
+```
+
+## [</]{.green} Tidying a recipe
+
+you can use `number` or `id` to select a step
+
+```{r}
+rec_prepped |>
+  tidy(number = 3) # id = "dummy_pdHMv"
+```
+
+## [</]{.blue} Extension packages
+
+::: columns
+::: {.column width="50%" style="font-size: 0.7em"}
+- [tidymodels/textrecipes](https://github.com/tidymodels/textrecipes)
+- [tidymodels/embed](https://github.com/tidymodels/embed)
+- [tidymodels/themis](https://github.com/tidymodels/themis)
+- [business-science/timetk](https://github.com/business-science/timetk)
+- [tidymodels/important](https://github.com/tidymodels/important)
+- [jameshwade/measure](https://github.com/jameshwade/measure)
+- [petersonR/bestNormalize](https://github.com/petersonR/bestNormalize)
+- [spsanderson/healthyR.ai](https://github.com/spsanderson/healthyR.ai)
+- [spsanderson/healthyR.ts](https://github.com/spsanderson/healthyR.ts)
+- [jkennel/hydrorecipes](https://github.com/jkennel/hydrorecipes)
+:::
+
+::: {.column width="50%"}
+
+:::
+:::
+
+## [</]{.blue} Extension packages
+
+::: columns
+::: {.column width="50%" style="font-size: 0.7em"}
+- [tidymodels/textrecipes](https://github.com/tidymodels/textrecipes){.green}
+- [tidymodels/embed](https://github.com/tidymodels/embed)
+- [tidymodels/themis](https://github.com/tidymodels/themis)
+- [business-science/timetk](https://github.com/business-science/timetk)
+- [tidymodels/important](https://github.com/tidymodels/important)
+- [jameshwade/measure](https://github.com/jameshwade/measure)
+- [petersonR/bestNormalize](https://github.com/petersonR/bestNormalize)
+- [spsanderson/healthyR.ai](https://github.com/spsanderson/healthyR.ai)
+- [spsanderson/healthyR.ts](https://github.com/spsanderson/healthyR.ts)
+- [jkennel/hydrorecipes](https://github.com/jkennel/hydrorecipes)
+:::
+
+::: {.column width="50%" }
+Provides steps to handle text variable
+
+- tokenization
+- filtering
+- counting
+:::
+:::
+
+## [</]{.blue} Extension packages
+
+::: columns
+::: {.column width="50%" style="font-size: 0.7em"}
+- [tidymodels/textrecipes](https://github.com/tidymodels/textrecipes)
+- [tidymodels/embed](https://github.com/tidymodels/embed){.green}
+- [tidymodels/themis](https://github.com/tidymodels/themis)
+- [business-science/timetk](https://github.com/business-science/timetk)
+- [tidymodels/important](https://github.com/tidymodels/important)
+- [jameshwade/measure](https://github.com/jameshwade/measure)
+- [petersonR/bestNormalize](https://github.com/petersonR/bestNormalize)
+- [spsanderson/healthyR.ai](https://github.com/spsanderson/healthyR.ai)
+- [spsanderson/healthyR.ts](https://github.com/spsanderson/healthyR.ts)
+- [jkennel/hydrorecipes](https://github.com/jkennel/hydrorecipes)
+:::
+
+::: {.column width="50%"}
+Advanced methods to embed categorical and numeric variables to smaller vector spaces
+
+- weight of evidence
+- string collapsing
+- PCA variants
+:::
+:::
+
+## [</]{.blue} Extension packages
+
+::: columns
+::: {.column width="50%" style="font-size: 0.7em"}
+- [tidymodels/textrecipes](https://github.com/tidymodels/textrecipes)
+- [tidymodels/embed](https://github.com/tidymodels/embed)
+- [tidymodels/themis](https://github.com/tidymodels/themis){.green}
+- [business-science/timetk](https://github.com/business-science/timetk)
+- [tidymodels/important](https://github.com/tidymodels/important)
+- [jameshwade/measure](https://github.com/jameshwade/measure)
+- [petersonR/bestNormalize](https://github.com/petersonR/bestNormalize)
+- [spsanderson/healthyR.ai](https://github.com/spsanderson/healthyR.ai)
+- [spsanderson/healthyR.ts](https://github.com/spsanderson/healthyR.ts)
+- [jkennel/hydrorecipes](https://github.com/jkennel/hydrorecipes)
+:::
+
+::: {.column width="50%"}
+Steps to deal with imbalanced data
+
+- up and down-sampling
+- SMOTE variants
+- ADASYN
+:::
+:::
+
+## [</]{.blue} Extension packages
+
+::: columns
+::: {.column width="50%" style="font-size: 0.7em"}
+- [tidymodels/textrecipes](https://github.com/tidymodels/textrecipes)
+- [tidymodels/embed](https://github.com/tidymodels/embed)
+- [tidymodels/themis](https://github.com/tidymodels/themis)
+- [business-science/timetk](https://github.com/business-science/timetk){.green}
+- [tidymodels/important](https://github.com/tidymodels/important)
+- [jameshwade/measure](https://github.com/jameshwade/measure)
+- [petersonR/bestNormalize](https://github.com/petersonR/bestNormalize)
+- [spsanderson/healthyR.ai](https://github.com/spsanderson/healthyR.ai)
+- [spsanderson/healthyR.ts](https://github.com/spsanderson/healthyR.ts)
+- [jkennel/hydrorecipes](https://github.com/jkennel/hydrorecipes)
+:::
+
+::: {.column width="50%"}
+Time based methods
+
+- time series signatures
+- lags & diffs
+- smoothing
+:::
+:::
+
+## {}
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 100px; text-align: center; top: 125px;"}
+[</]{.orange} Thank You! [/>]{.yellow} 
+:::
+
+::: {style="position: absolute; width: 1218.64px; height: 598.289px; font-size: 40px; text-align: right; top: 625px;"}
+read more at [recipes.tidymodels](https://recipes.tidymodels.org/)
+:::

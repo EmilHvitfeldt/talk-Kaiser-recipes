@@ -1,0 +1,164 @@
+/*-- scss:defaults --*/
+
+$colors: (
+  "white": #ffffff,
+  "dark-brown": #130907,
+  "martinique": #312745,
+  "yellow": #ffba31,
+  "orange": #ff6d03,
+  "red": #ff638f,
+  "green": #3faf72,
+  "citron": #87ad25,
+  "pink": #f26cae,
+  "blue": #2ca5da,
+  "purple": #cc79df,
+  "lemon": #f9f991,
+  "dark-blue": #2d323c,
+);
+
+@function theme-color($color) {
+  @return map-get($colors, $color);
+}
+
+@import url("https://fonts.googleapis.com/css2?family=Quantico:ital,wght@0,400;0,700;1,400;1,700&family=Source+Code+Pro:ital,wght@0,200..900;1,200..900&display=swap");
+
+$font-family-monospace: "Source Code Pro", monospace;
+
+$body-bg: theme-color("dark-blue");
+$body-color: theme-color("white");
+$link-color: theme-color("blue");
+$code-color: theme-color("orange");
+$presentation-heading-color: theme-color("white");
+$presentation-heading-font: "Quantico", monospace;
+$font-family-sans-serif: "Source Code Pro", monospace;
+$code-block-font-size: 1em;
+/*-- scss:rules --*/
+
+@each $name, $color in $colors {
+  .#{$name} {
+    color: $color;
+  }
+}
+
+.code {
+  font-family: "Source Code Pro", monospace;
+  font-size: 1em;
+}
+
+.mono {
+  background-color: theme-color("dark-blue");
+  color: #edeff5;
+  font-family: "Source Code Pro", monospace;
+  font-size: 0.8em;
+  border: none;
+  border-radius: 5px;
+  margin-bottom: 10px !important;
+  border: solid;
+  width: fit-content;
+  margin: auto !important;
+  padding: 25px;
+}
+
+.image-author {
+  text-align: right !important;
+  width: 98% !important;
+}
+
+.highlight-last .current-fragment {
+  color: theme-color("red");
+}
+
+div.cell-output.cell-output-stdout > pre > code {
+  max-height: 1000px;
+}
+
+.reveal .slides > section {
+  width: calc(100% - 55px);
+}
+
+.reveal .slides > section.present {
+  height: calc(100% - 50px);
+}
+
+.reveal {
+  section {
+    border: solid;
+    padding: 25px;
+  }
+
+  h2 {
+    margin-left: -26px;
+    margin-right: -26px;
+    margin-bottom: 25px;
+    padding-left: 25px;
+    padding-bottom: 25px;
+    border-bottom: solid;
+  }
+}
+
+.reveal div.sourceCode {
+  border: solid;
+  border-radius: 0;
+}
+
+code {
+  span.an,
+  span.op,
+  span.sc,
+  span.in,
+  span.wa,
+  span.do,
+  span.cv,
+  span.co {
+    color: theme-color("pink");
+  }
+
+  span.er,
+  span.bn,
+  span.al,
+  span.pp,
+  span.dt,
+  span.fl,
+  span.dv {
+    color: theme-color("red");
+  }
+
+  span.ss,
+  span.st,
+  span.vs,
+  span.ch {
+    color: #20794d;
+  }
+
+  span.ot,
+  span.cf,
+  span.kw {
+    color: theme-color("pink");
+  }
+
+  span.at {
+    color: theme-color("green");
+  }
+
+  span.fu {
+    color: theme-color("yellow");
+  }
+
+  span.va {
+    color: #111111;
+  }
+
+  span.im {
+    color: #00769e;
+  }
+
+  span.cn {
+    color: #8f5902;
+  }
+
+  span.bu {
+  }
+
+  span.ex {
+  }
+}

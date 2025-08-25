@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 148 723 483.016" width="723" height="483.016">
+  <defs>
+    <marker orient="auto" overflow="visible" markerUnits="strokeWidth" id="a" stroke-linejoin="miter" stroke-miterlimit="10" viewBox="-9 -4 10 8" markerWidth="10" markerHeight="8" color="#ff6d03">
+      <path d="m-8 0 8 3v-6Z" fill="currentColor" stroke="currentColor"/>
+    </marker>
+    <marker orient="auto" overflow="visible" markerUnits="strokeWidth" id="b" stroke-linejoin="miter" stroke-miterlimit="10" viewBox="-9 -4 10 8" markerWidth="10" markerHeight="8" color="#cc79df">
+      <path d="m-8 0 8 3v-6Z" fill="currentColor" stroke="currentColor"/>
+    </marker>
+  </defs>
+  <g fill="none">
+    <circle cx="329.25" cy="338.25" r="133.75" fill="#cc79df" fill-opacity=".335"/>
+    <ellipse cx="501.75" cy="338.25" rx="83.25" ry="82.25" fill="#ff6d03" fill-opacity=".343"/>
+    <text transform="translate(493.5 243)" fill="#005493">
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="82.476" y="17">Transformation</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="91.854" y="38.504">Normalization            </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="91.152" y="60.008">Re-formatting</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="98.82" y="81.512">Re-encoding</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="116.46" y="103.016">Imputation</tspan>
+        </text>
+    <text transform="translate(-17 293.365)" fill="#b1001c">
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="6.075" y="17">Steps necessary for the </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="38.061" y="38.504">data to be used </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="60.894" y="60.008">effectively</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="19.557" y="103.512">(Determined by data </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="68.751" y="125.016">context)</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="6.057" y="168.52">(Driven by the modeling </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="65.736" y="190.024">problem)</tspan>
+        </text>
+    <text transform="translate(230 153)" fill="#b1001c">
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="70.911" y="17">Feature </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="53.748" y="38.504">Engineering</tspan>
+        </text>
+    <path d="M638.605 381.394c-.687 11.931-2.557 32.91-7.605 53.106-7.65 30.603-19 45.02-19 45.02" marker-start="url(#a)" stroke="#ff6d03" stroke-linecap="round" stroke-linejoin="round"/>
+    <text transform="translate(442.5 496)" fill="#ff6d03">
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" x=".562" y="17">Steps necessary for the model </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" x="74.938" y="38.504">to work well</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" x="4.558" y="82.008">(Independent of data context)</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" x="37.894" y="125.512">(Driven by the model)</tspan>
+        </text>
+    <path d="M242.699 169.707c-20.234-1.706-67.504-2.372-101.699 23.138-44.629 33.294-46 95.52-46 95.52" marker-start="url(#b)" stroke="#cc79df" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 148 723 483.016" width="723" height="483.016">
+  <g fill="none">
+    <circle cx="329.25" cy="338.25" r="133.75" fill="#cc79df" fill-opacity=".335"/>
+    <ellipse cx="501.75" cy="338.25" rx="83.25" ry="82.25" fill="#ff6d03" fill-opacity=".343"/>
+    <text transform="translate(493.5 243)" fill="#005493">
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="82.476" y="17">Transformation</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="91.854" y="38.504">Normalization            </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="91.152" y="60.008">Re-formatting</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="98.82" y="81.512">Re-encoding</tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#ff6d03" x="116.46" y="103.016">Imputation</tspan>
+        </text>
+    <text transform="translate(230 153)" fill="#b1001c">
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="70.911" y="17">Feature </tspan>
+          <tspan font-family="Helvetica Neue" font-size="18" font-weight="400" fill="#cc79df" x="53.748" y="38.504">Engineering</tspan>
+        </text>
+  </g>
+</svg>
