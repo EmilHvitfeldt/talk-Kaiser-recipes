@@ -72,14 +72,6 @@ div.cell-output.cell-output-stdout > pre > code {
   max-height: 1000px;
 }
 
-.reveal .slides > section {
-  width: calc(100% - 55px);
-}
-
-.reveal .slides > section.present {
-  height: calc(100% - 50px);
-}
-
 .reveal {
   section {
     border: solid;
@@ -94,11 +86,21 @@ div.cell-output.cell-output-stdout > pre > code {
     padding-bottom: 25px;
     border-bottom: solid;
   }
-}
 
-.reveal div.sourceCode {
-  border: solid;
-  border-radius: 0;
+  .slides {
+    > section {
+      width: calc(100% - 55px);
+
+      &.present {
+        height: calc(100% - 50px);
+      }
+    }
+  }
+
+  div.sourceCode {
+    border: solid;
+    border-radius: 0;
+  }
 }
 
 code {
